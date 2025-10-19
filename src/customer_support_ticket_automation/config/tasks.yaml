@@ -1,0 +1,73 @@
+---
+analyze_support_tickets:
+  description: |-
+    Read and analyze customer support tickets from {ticket_source} to categorize each ticket by:
+    1. Urgency level (High, Medium, Low) based on keywords like "urgent", "critical", "down", "not working", customer sentiment, and business impact
+    2. Topic/category (e.g., Technical Issues, Billing, Account Access, Feature Requests, Bug Reports)
+    3. Extract key information including customer details, issue description, and any error messages
+    4. Identify tickets that require immediate escalation based on severity indicators
+  expected_output: |-
+    A structured analysis report containing:
+    - List of all tickets with assigned urgency levels and categories
+    - Key details extracted from each ticket
+    - Tickets flagged for immediate escalation
+    - Overall ticket volume summary by urgency and category
+  agent: ticket_analyzer
+identify_common_issues:
+  description: |-
+    Analyze the categorized tickets to identify patterns and common issues by:
+    1. Finding recurring problems mentioned across multiple tickets
+    2. Identifying frequently asked questions that could benefit from automated responses
+    3. Spotting emerging issues that might indicate systemic problems
+    4. Grouping similar tickets together for batch processing
+    5. Highlighting trends that the support team should be aware of
+  expected_output: |-
+    A comprehensive pattern analysis report including:
+    - Top 10 most common issues with frequency counts
+    - Recurring themes and keywords
+    - Emerging trends and potential systemic issues
+    - Groupings of similar tickets for efficient processing
+    - Recommendations for knowledge base updates
+  agent: pattern_recognition_specialist
+  context:
+  - analyze_support_tickets
+generate_response_suggestions:
+  description: |-
+    Create suggested responses for the most common issues identified by:
+    1. Drafting professional, empathetic responses for frequently asked questions
+    2. Creating template responses for common technical issues with step-by-step solutions
+    3. Developing escalation scripts for complex problems
+    4. Providing personalized response suggestions for high-priority tickets
+    5. Ensuring all responses maintain the company's brand voice and customer service standards
+  expected_output: |-
+    A response suggestion library containing:
+    - Template responses for the top 10 common issues
+    - Escalation scripts for complex problems
+    - Personalized response drafts for urgent tickets
+    - Guidelines for tone and brand voice consistency
+    - Quick reference guide for support agents
+  agent: response_generator
+  context:
+  - identify_common_issues
+create_support_summary_report:
+  description: |-
+    Compile all analyses into a comprehensive support summary report that includes:
+    1. Executive summary with key metrics and urgent items requiring immediate attention
+    2. Detailed breakdown of ticket categories and urgency levels
+    3. List of escalated tickets with reasons and recommended actions
+    4. Common issues summary with suggested responses
+    5. Actionable recommendations for the support team and management
+    6. Performance insights and areas for improvement
+  expected_output: |-
+    A complete support ticket processing report formatted in markdown containing:
+    - Executive summary dashboard with key metrics
+    - Urgent escalation list with immediate action items
+    - Categorized ticket breakdown with trends
+    - FAQ responses and template library
+    - Strategic recommendations for support improvement
+    - Next steps and follow-up actions
+  agent: support_report_coordinator
+  context:
+  - analyze_support_tickets
+  - identify_common_issues
+  - generate_response_suggestions
